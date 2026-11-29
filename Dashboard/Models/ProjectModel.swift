@@ -6,9 +6,15 @@
 //
 
 import Foundation
-class ProjectModel {
+
+/// Modelo de projeto
+class ProjectModel : Identifiable {
+    let id: Int
     let name: String
-    init(name: String) {
+    let description: String
+    init(name: String, description: String, id: Int) {
         self.name = name
+        self.description = description
+        self.id = id
     }
 }

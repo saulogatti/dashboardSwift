@@ -12,6 +12,7 @@
   },
   "files": [
     { "kind": "folder", "path": "Dashboard", "target-membership": [ "Dashboard" ] },
+    { "path": "README.md", "target-membership": [ "Dashboard/resources" ] },
     {
       "kind": "group",
       "name": "Products",

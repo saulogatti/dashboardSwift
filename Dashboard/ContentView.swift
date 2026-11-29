@@ -1,14 +1,40 @@
-import SwiftUI
 import Playgrounds
+import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        NavigationStack {
+            NavigationLink("Abrir projeto") {
+                ProjectBoardView()
+            }
+            .navigationTitle("Projetos")
+            NavigationLink("Abrir Lista") {
+                ListProjects(
+                    listProjects: [ProjectModel(name: "Primeiro", description: "Projeto teste", id: 1)]
+                )
+            }
+            
+        }
+        
+    }
+}
+
+struct ProjectBoardView: View {
+    var body: some View {
+        NavigationLink("Abrir tarefa") {
+            TaskDetailView()
+        }
+        .navigationTitle("Quadro")
+    }
+}
+
+struct TaskDetailView: View {
+    var body: some View {
+        Text("Detalhes da tarefa")
+            .navigationTitle("Tarefa")
     }
 }
 
 #Preview {
     ContentView()
 }
-

@@ -4,6 +4,12 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .foregroundStyle(.red)
+                .backgroundStyle(.red)
         }
+        
     }
+    
 }
+
+
