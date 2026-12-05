@@ -22,3 +22,24 @@ Crie um modelo de tarefa e um enum para os status. Depois, faça cada coluna mos
 Primeiro criar tarefa; depois mudar seu status por um menu. Deixe arrastar cartões e persistência para quando esse fluxo estiver funcionando.
 
 - Integrar dados com CoreData e sincronismo com Cloud
+
+
+EstudoApp/
+├── App/
+│   └── EstudoApp.swift           # Configuração do ModelContainer (SwiftData)
+├── Core/
+│   ├── Network/
+│   │   └── APIClient.swift       # Cliente HTTP genérico com async/await
+│   └── Persistence/
+│       └── PersistenceController.swift # Setup do SwiftData / CoreData
+├── Domain/                       # O coração do app (independente de banco ou API)
+│   ├── Entities/                 # Structs puras usadas nas Views (ex: Item.swift)
+│   └── Repositories/             # Protocolos (ex: ItemRepositoryProtocol.swift)
+├── Data/                         # Implementações reais dos dados
+│   ├── DTOs/                     # Modelos de resposta da API (Decodable)
+│   ├── SwiftDataModels/          # Classes @Model do SwiftData
+│   └── Repositories/             # Lógica que une API + Banco (ex: ItemRepository.swift)
+└── Features/
+    └── ItemList/
+        ├── ItemListViewModel.swift
+        └── ItemListView.swift
